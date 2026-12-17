@@ -17,12 +17,22 @@ v1 was Jay's SolidWorks SW2URDF export. Its FR and BL shoulder frames are rotate
 
 | | v1 (old training) | v2 (this) |
 |---|---|---|
-| Geometry | SW2URDF, FR/BL shoulder wrong | FreeCAD rebuild; every joint within 0.0 mm of the SolidWorks coordinate systems |
+| Geometry | SW2URDF, FR/BL shoulder wrong, knee pivots wrong | FreeCAD rebuild; hips/shoulders on the SolidWorks coordinate systems, **knees moved to the real pivot** (below) |
 | Axis signs | differ per leg | **the same on every leg** (below) |
 | Mass | 3.62 kg, PLA 30% from link meshes | **5.30 kg**, computed per part (below) |
 | Joint limits | 0 in the URDF, ±0.5 / ±1.2 rad assumed in training | ±0.5236 hip, ±1.5708 shoulder/knee (still placeholders) |
 | Effort / velocity | 6 N·m assumed, no speed limit | **3.32 N·m, 4.27 rad/s** at the joint |
 | Feet | found from mesh vertices in build_model.py | `<LEG>_foot` fixed links with a 12 mm sphere collision |
+
+## Knee pivot fix (2nd commit)
+
+SolidWorks' `<leg>_knee_cs` is **not on the real knee axis**: it is 43 mm off on FR and 11–13 mm off on FL, BR and BL. v1 (Jay's export), the first commit of this repo and the old training all inherited this.
+
+The real axis was measured in FreeCAD. It is where the lower leg's gear ring is concentric with the upper leg's 608 bearing (0.0 mm apart on every joint). Each knee joint now sits on that axis, and the lower-leg mesh, inertia and foot were re-expressed in the moved frame.
+
+Result: on all four legs, upper = 125 mm (shoulder to knee) and lower = 125 mm (knee to foot). Before the fix the lower-leg lengths came out as 166, 112, 136 and 136 mm.
+
+Hips and shoulders were already within 0.2 mm and are unchanged.
 
 ## Frames and conventions
 
@@ -33,7 +43,7 @@ v1 was Jay's SolidWorks SW2URDF export. Its FR and BL shoulder frames are rotate
   - every `*_hip` turns about the forward axis (−y): +q moves each foot toward +x
   - every `*_shoulder` and `*_knee` turns about +x: +q moves each foot toward +y (backward)
   - Flipped compared with the FreeCAD URDF: FR_shoulder, FR_knee, BR_hip, BR_shoulder, BR_knee, BL_hip. The trot ranges in the main project's FREECAD_ASSEMBLY.md use the old signs, so negate them for those joints.
-- q = 0 is the CAD pose. It is **not** a standing pose: the feet sit about 8 mm *above* the base origin. Solve a standing pose with IK, as v1's build_model.py did.
+- q = 0 is the CAD pose: front knees bend forward and back knees bend backward, with every foot about 166 mm below its shoulder. The IK stance (foot 180 mm below the shoulder, within the joint limits) comes out symmetric: shoulder/knee ≈ (+0.046, −0.16) rad on the front legs and (−0.047, +0.16) rad on the back legs.
 - Joints are driven at the output. Each servo drives its joint through a 32:56 gear pair, so the servo angle is 1.75 × the joint angle. The URDF models the joint side only. The hardware layer applies the ×1.75 and the sign of each servo.
 
 ## Mass model (computed per solid from the FreeCAD assembly)

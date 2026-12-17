@@ -60,7 +60,7 @@
   </link>
   <link name="FR_lower_link">
     <inertial>
-      <origin xyz="0.050835 -0.0569358 -0.0225389" rpy="0 0 0" />
+      <origin xyz="0.0264107 -0.0215332 -0.0225389" rpy="0 0 0" />
       <mass value="0.180017" />
       <inertia ixx="0.000231947" ixy="0.000207929" ixz="-4.8052e-07" iyy="0.000317853" iyz="4.34753e-07" izz="0.000477119" />
     </inertial>
@@ -117,7 +117,7 @@
   </link>
   <link name="FL_lower_link">
     <inertial>
-      <origin xyz="-0.0167077 -0.0126774 -0.0220965" rpy="0 0 0" />
+      <origin xyz="-0.0264134 -0.0215167 -0.0220965" rpy="0 0 0" />
       <mass value="0.180026" />
       <inertia ixx="0.000231982" ixy="-0.000207957" ixz="1.32102e-06" iyy="0.000317887" iyz="1.07905e-06" izz="0.000477173" />
     </inertial>
@@ -174,7 +174,7 @@
   </link>
   <link name="BR_lower_link">
     <inertial>
-      <origin xyz="-0.0341749 -0.030135 -0.0220964" rpy="0 0 0" />
+      <origin xyz="-0.0264134 -0.0215167 -0.0220964" rpy="0 0 0" />
       <mass value="0.180026" />
       <inertia ixx="0.000231982" ixy="-0.000207957" ixz="1.32102e-06" iyy="0.000317887" iyz="1.07905e-06" izz="0.000477173" />
     </inertial>
@@ -231,7 +231,7 @@
   </link>
   <link name="BL_lower_link">
     <inertial>
-      <origin xyz="0.0336382 -0.0297825 -0.0225396" rpy="0 0 0" />
+      <origin xyz="0.0264107 -0.0215332 -0.0225396" rpy="0 0 0" />
       <mass value="0.180017" />
       <inertia ixx="0.000231947" ixy="0.000207929" ixz="-4.8052e-07" iyy="0.000317853" iyz="4.34753e-07" izz="0.000477119" />
     </inertial>
@@ -265,7 +265,7 @@
     <dynamics damping="0.1" friction="0.05" />
   </joint>
   <joint name="FR_knee" type="revolute">
-    <origin xyz="-0.113325 -0.0527482 -4.75535e-07" rpy="-1.13095e-18 -0 0" />
+    <origin xyz="-0.0889007 -0.0881508 -4.75535e-07" rpy="-1.13095e-18 -0 0" />
     <parent link="FR_upper_link" />
     <child link="FR_lower_link" />
     <axis xyz="-0 -0.0040427 0.99999" />
@@ -289,7 +289,7 @@
     <dynamics damping="0.1" friction="0.05" />
   </joint>
   <joint name="FL_knee" type="revolute">
-    <origin xyz="0.079195 -0.0967119 -2.50833e-07" rpy="-7.71011e-19 -0 0" />
+    <origin xyz="0.0889007 -0.0878726 -2.50833e-07" rpy="-7.71011e-19 -0 0" />
     <parent link="FL_upper_link" />
     <child link="FL_lower_link" />
     <axis xyz="0 0 -1" />
@@ -313,7 +313,7 @@
     <dynamics damping="0.1" friction="0.05" />
   </joint>
   <joint name="BR_knee" type="revolute">
-    <origin xyz="0.096663 -0.0792543 -1.94005e-07" rpy="-7.71011e-19 -0 0" />
+    <origin xyz="0.0889015 -0.0878726 -1.94005e-07" rpy="-7.71011e-19 -0 0" />
     <parent link="BR_upper_link" />
     <child link="BR_lower_link" />
     <axis xyz="-0 -0 1" />
@@ -337,7 +337,7 @@
     <dynamics damping="0.1" friction="0.05" />
   </joint>
   <joint name="BL_knee" type="revolute">
-    <origin xyz="-0.096129 -0.0799014 5.7691e-08" rpy="-1.13095e-18 -0 0" />
+    <origin xyz="-0.0889015 -0.0881508 5.7691e-08" rpy="-1.13095e-18 -0 0" />
     <parent link="BL_upper_link" />
     <child link="BL_lower_link" />
     <axis xyz="0 0.0040427 -0.99999" />
@@ -356,7 +356,7 @@
     </collision>
   </link>
   <joint name="FR_foot_fixed" type="fixed">
-    <origin xyz="0.117689 -0.113991 -0.0267698" rpy="0 0 0" />
+    <origin xyz="0.0941552 -0.0772649 -0.02814" rpy="0 0 0" />
     <parent link="FR_lower_link" />
     <child link="FR_foot" />
   </joint>
@@ -372,7 +372,7 @@
     </collision>
   </link>
   <joint name="FL_foot_fixed" type="fixed">
-    <origin xyz="-0.084542 -0.0682234 -0.0281794" rpy="0 0 0" />
+    <origin xyz="-0.0941938 -0.0773034 -0.0272142" rpy="0 0 0" />
     <parent link="FL_lower_link" />
     <child link="FL_foot" />
   </joint>
@@ -388,7 +388,7 @@
     </collision>
   </link>
   <joint name="BR_foot_fixed" type="fixed">
-    <origin xyz="-0.101796 -0.086186 -0.0267129" rpy="0 0 0" />
+    <origin xyz="-0.0942542 -0.0772303 -0.0272164" rpy="0 0 0" />
     <parent link="BR_lower_link" />
     <child link="BR_foot" />
   </joint>
@@ -404,7 +404,7 @@
     </collision>
   </link>
   <joint name="BL_foot_fixed" type="fixed">
-    <origin xyz="0.101143 -0.0858839 -0.0275431" rpy="0 0 0" />
+    <origin xyz="0.0941698 -0.0772346 -0.0281418" rpy="0 0 0" />
     <parent link="BL_lower_link" />
     <child link="BL_foot" />
   </joint>
