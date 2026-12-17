@@ -1,0 +1,98 @@
+{
+ "pla_density": 1240.0,
+ "infill": 0.5,
+ "wall_m": 0.0012,
+ "servo_kg": 0.06,
+ "bearing_kg": 0.012,
+ "effort_Nm": 3.32325,
+ "velocity_rad_s": 4.274285714285715,
+ "flipped_axes": [
+  "FR_shoulder",
+  "FR_knee",
+  "BR_hip",
+  "BR_shoulder",
+  "BR_knee",
+  "BL_hip"
+ ],
+ "links": {
+  "base_link": {
+   "mass_kg": 1.8591,
+   "servo": 4,
+   "bearing": 8,
+   "pla": 33
+  },
+  "FR_hip_link": {
+   "mass_kg": 0.3542,
+   "servo": 1,
+   "bearing": 4,
+   "pla": 7
+  },
+  "FR_upper_link": {
+   "mass_kg": 0.3251,
+   "servo": 1,
+   "bearing": 4,
+   "pla": 11
+  },
+  "FR_lower_link": {
+   "mass_kg": 0.18,
+   "servo": 0,
+   "bearing": 0,
+   "pla": 8
+  },
+  "FL_hip_link": {
+   "mass_kg": 0.3542,
+   "servo": 1,
+   "bearing": 4,
+   "pla": 7
+  },
+  "FL_upper_link": {
+   "mass_kg": 0.3251,
+   "servo": 1,
+   "bearing": 4,
+   "pla": 11
+  },
+  "FL_lower_link": {
+   "mass_kg": 0.18,
+   "servo": 0,
+   "bearing": 0,
+   "pla": 8
+  },
+  "BR_hip_link": {
+   "mass_kg": 0.3542,
+   "servo": 1,
+   "bearing": 4,
+   "pla": 7
+  },
+  "BR_upper_link": {
+   "mass_kg": 0.3251,
+   "servo": 1,
+   "bearing": 4,
+   "pla": 11
+  },
+  "BR_lower_link": {
+   "mass_kg": 0.18,
+   "servo": 0,
+   "bearing": 0,
+   "pla": 8
+  },
+  "BL_hip_link": {
+   "mass_kg": 0.3542,
+   "servo": 1,
+   "bearing": 4,
+   "pla": 7
+  },
+  "BL_upper_link": {
+   "mass_kg": 0.3251,
+   "servo": 1,
+   "bearing": 4,
+   "pla": 11
+  },
+  "BL_lower_link": {
+   "mass_kg": 0.18,
+   "servo": 0,
+   "bearing": 0,
+   "pla": 8
+  }
+ },
+ "total_kg": 5.296
+}
